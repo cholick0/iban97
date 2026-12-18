@@ -4,7 +4,7 @@ const name=readdirSync(idir)[0];
 let b=readFileSync(idir+'/'+name);
 if(b.length&&b[b.length-1]!=10)b=Buffer.concat([b,Buffer.from([10])]);
 let out=Buffer.allocUnsafe(Math.max(1<<22,b.length)),o=0,cap=out.length-11;
-const grow=()=>{const n=Buffer.allocUnsafe(out.length*2);out.copy(n);out=n};
+const grow=()=>{const n=Buffer.allocUnsafe(out.length*2);out.copy(n);out=n;cap=out.length-11};
 let i=0;const L=b.length;
 while(i<L){
  if(o>cap)grow();
