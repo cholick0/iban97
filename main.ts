@@ -3,11 +3,11 @@ const idir=process.env.INPUT_DIR||'/input',odir=process.env.OUTPUT_DIR||'/output
 const name=readdirSync(idir)[0];
 let b=readFileSync(idir+'/'+name);
 if(b.length&&b[b.length-1]!=10)b=Buffer.concat([b,Buffer.from([10])]);
-let out=Buffer.allocUnsafe(Math.max(1<<20,b.length)),o=0;
+let out=Buffer.allocUnsafe(Math.max(1<<22,b.length)),o=0,cap=out.length-11;
 const grow=()=>{const n=Buffer.allocUnsafe(out.length*2);out.copy(n);out=n};
 let i=0;const L=b.length;
 while(i<L){
- if(o+11>out.length)grow();
+ if(o>cap)grow();
  let cc0=88,cc1=88,valid=0,n=0,rem=0,head=0,bad=0;
  // first two letters
  for(let k=0;k<2;k++){
